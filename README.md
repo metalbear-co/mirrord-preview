@@ -9,7 +9,7 @@ This action allows running [mirrord preview environments](https://metalbear.com/
 ```yaml
 - name: Start preview
   id: preview
-  uses: metalbear-co/mirrord-preview@main
+  uses: metalbear-co/mirrord-preview@master
   with:
     action: start
     target: deployment/my-app
@@ -22,7 +22,7 @@ This action allows running [mirrord preview environments](https://metalbear.com/
 The `{{ key }}` in the filter is replaced with the value of `key`, so each PR gets its own isolated preview session. To stop the session later:
 ```yaml
 - name: Stop preview
-  uses: metalbear-co/mirrord-preview@main
+  uses: metalbear-co/mirrord-preview@master
   with:
     action: stop
     key: pr-${{ github.event.pull_request.number }}
@@ -43,7 +43,7 @@ jobs:
       - uses: actions/checkout@v4
       # ... configure kubeconfig for your cluster ...
       - name: Start preview
-        uses: metalbear-co/mirrord-preview@main
+        uses: metalbear-co/mirrord-preview@master
         with:
           action: start
           target: deployment/my-app
@@ -59,7 +59,7 @@ jobs:
     steps:
       # ... configure kubeconfig for your cluster ...
       - name: Stop preview
-        uses: metalbear-co/mirrord-preview@main
+        uses: metalbear-co/mirrord-preview@master
         with:
           action: stop
           key: pr-${{ github.event.pull_request.number }}
@@ -75,7 +75,7 @@ for how held requests and queue messages behave while the pods start.
 
 ```yaml
 - name: Start preview
-  uses: metalbear-co/mirrord-preview@main
+  uses: metalbear-co/mirrord-preview@master
   with:
     action: start
     target: deployment/my-app
@@ -90,7 +90,7 @@ for how held requests and queue messages behave while the pods start.
 ### Using `extra_config`
 ```yaml
 - name: Start preview
-  uses: metalbear-co/mirrord-preview@main
+  uses: metalbear-co/mirrord-preview@master
   with:
     action: start
     target: deployment/my-app
