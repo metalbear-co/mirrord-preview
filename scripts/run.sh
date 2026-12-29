@@ -5,7 +5,7 @@
 # Expects the following environment variables (set by action.yml):
 #   INPUT_ACTION          - "start" or "stop"
 #   INPUT_TARGET          - Kubernetes target path      (start, required)
-#   INPUT_NAMESPACE       - Kubernetes namespace        (start, optional)
+#   INPUT_NAMESPACE       - Kubernetes namespace        (start and stop, optional)
 #   INPUT_MODE            - steal | mirror              (start, default: steal)
 #   INPUT_FILTER          - header filter regex         (start, optional)
 #   INPUT_PORTS           - JSON array of ports         (start, optional)
@@ -196,10 +196,18 @@ case "${INPUT_ACTION}" in
 		# ---- Validate required inputs ---------------------------------------- #
 		[[ -z "${INPUT_KEY:-}" ]] && die "input 'key' is required for action=stop"
 
-		echo "::group::Running mirrord preview stop"
-		echo "+ mirrord preview stop --key ${INPUT_KEY}"
+		CLI_ARGS=( "mirrord" "preview" "stop" "--key" "${INPUT_KEY}" )
 
-		mirrord preview stop --key "${INPUT_KEY}" || die "mirrord preview stop failed"
+		# `-n` and not `--namespace`: `preview stop` has the long form only since mirrord 3.250.0,
+		# and `mirrord_version` can pin an older one.
+		if [[ -n "${INPUT_NAMESPACE:-}" ]]; then
+			CLI_ARGS+=( "-n" "${INPUT_NAMESPACE}" )
+		fi
+
+		echo "::group::Running mirrord preview stop"
+		echo "+ ${CLI_ARGS[*]}"
+
+		"${CLI_ARGS[@]}" || die "mirrord preview stop failed"
 
 		echo "::endgroup::"
 		echo "::notice::Preview session ${INPUT_KEY} stopped."

@@ -12,7 +12,7 @@ inputs:
     description: 'Kubernetes target path (e.g. deployment/my-app). Required for start.'
     required: false
   namespace:
-    description: 'Kubernetes namespace of the target. Optional, defaults to current context namespace.'
+    description: 'Kubernetes namespace of the target. Optional, defaults to current context namespace. For stop, the namespace to search for the preview session: pass the same value as for start.'
     required: false
   mode:
     description: 'Traffic mode: "steal" or "mirror". Default: steal'

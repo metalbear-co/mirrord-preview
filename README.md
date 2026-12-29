@@ -25,6 +25,7 @@ The `{{ key }}` in the filter is replaced with the value of `key`, so each PR ge
   uses: metalbear-co/mirrord-preview@main
   with:
     action: stop
+    namespace: my-namespace        # the namespace the preview was started in
     key: pr-${{ github.event.pull_request.number }}
 ```
 
@@ -62,6 +63,7 @@ jobs:
         uses: metalbear-co/mirrord-preview@main
         with:
           action: stop
+          namespace: staging
           key: pr-${{ github.event.pull_request.number }}
 ```
 
@@ -131,7 +133,7 @@ The preview action installs mirrord through [`metalbear-co/setup-mirrord`](https
 |-------|----------|-------------|
 | `action` | **yes** | `start` or `stop`. |
 | `target` | **yes** (start) | Kubernetes target path, e.g. `deployment/my-app`. Maps to [`target.path`](https://metalbear.com/mirrord/docs/config/options#target-path). |
-| `namespace` | no | Kubernetes namespace of the target. Defaults to current context namespace. Maps to [`target.namespace`](https://metalbear.com/mirrord/docs/config/options#target-namespace). |
+| `namespace` | no | Kubernetes namespace of the target. Defaults to current context namespace. Maps to [`target.namespace`](https://metalbear.com/mirrord/docs/config/options#target-namespace). For `stop`, the namespace to search for the preview session: pass the same value as for `start`. |
 | `image` | **yes** (start) | Container image for the preview pod. Maps to [`feature.preview.image`](https://metalbear.com/mirrord/docs/config/options#feature-preview-image). |
 | `mode` | no | Traffic mode: `steal` or `mirror`. Defaults to `steal`. Maps to [`feature.network.incoming.mode`](https://metalbear.com/mirrord/docs/config/options#feature-network-incoming). |
 | `filter` | no | Header filter regex for incoming HTTP traffic. Use `{{ key }}` to reference the session key. Defaults to `baggage: *.mirrord-session={{key}}.*`. Maps to [`feature.network.incoming.http_filter.header_filter`](https://metalbear.com/mirrord/docs/config/options#feature-network-incoming-http_filter). |
@@ -189,4 +191,4 @@ The idle inputs land under `feature.preview.idle`: `start_idle: 'true'`, `idle_s
 
 If `extra_config` is provided, it is deep-merged on top of the generated config, allowing any [mirrord config option](https://metalbear.com/mirrord/docs/config/options) to be added or overridden.
 
-For `action: stop`, the action simply runs `mirrord preview stop --key <key>`.
+For `action: stop`, the action runs `mirrord preview stop --key <key>`, with `-n <namespace>` added when `namespace` is set.

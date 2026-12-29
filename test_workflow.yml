@@ -67,4 +67,5 @@ jobs:
         uses: ./
         with:
           action: stop
+          namespace: echoserver
           key: 'test-key-123'
